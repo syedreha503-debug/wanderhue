@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+backend-fastapi/.venv/
+backend-fastapi/wanderhue.db
+backend-fastapi/__pycache__/
+__pycache__/
