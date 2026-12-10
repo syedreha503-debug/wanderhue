@@ -18,6 +18,11 @@ DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
 if DATABASE_URL:
     # PostgreSQL (Neon / Supabase). psycopg2 is the driver.
+    # SQLAlchemy 2.x defaults plain postgresql:// URLs to the psycopg (v3)
+    # driver, but only psycopg2 is installed — pin it explicitly so a
+    # plain Neon URL works as pasted.
+    if DATABASE_URL.startswith("postgresql://"):
+        DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len("postgresql://"):]
     SQLALCHEMY_DATABASE_URL = DATABASE_URL
     _IS_POSTGRES = True
 else:
